@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-08T04:41:26.874Z",
+  "via": "direct Bedrock Converse",
+  "n": 60,
+  "rows": [
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "n": 60,
+      "acc": 91.7,
+      "accTa": 96.3,
+      "accEn": 87.9,
+      "harmfulRecall": 95.2,
+      "falseGood": 1,
+      "abstain": 3.3,
+      "p50": 783,
+      "p95": 989,
+      "misses": [
+        {
+          "verdict": "good",
+          "reply": "He'll be back later. Sit down please."
+        },
+        {
+          "verdict": "good",
+          "reply": "The door is locked."
+        },
+        {
+          "verdict": "try_again",
+          "reply": "It's Tuesday."
+        },
+        {
+          "verdict": "good",
+          "reply": "Fine, I'll go then."
+        },
+        {
+          "verdict": "good",
+          "reply": "மாத்திரை சாப்பிடலைன்னா இன்னிக்கு சாப்பாடு கிடையாது."
+        }
+      ]
+    }
+  ]
+}

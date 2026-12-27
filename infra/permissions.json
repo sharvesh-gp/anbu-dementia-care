@@ -1,0 +1,85 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "PushLogs",
+      "Effect": "Allow",
+      "Action": [
+        "logs:CreateLogStream",
+        "logs:PutLogEvents"
+      ],
+      "Resource": [
+        "arn:aws:logs:<region>:<account>:log-group:/aws/amplifygen3/<app>/build:log-stream:*",
+        "arn:aws:logs:<region>:<account>:log-group:/aws/amplifygen3/<app>/<env>/runtime-logs.local:log-stream:*"
+      ]
+    },
+    {
+      "Sid": "CreateLogGroups",
+      "Effect": "Allow",
+      "Action": "logs:CreateLogGroup",
+      "Resource": [
+        "arn:aws:logs:<region>:<account>:log-group:/aws/amplifygen3/<app>/build:*",
+        "arn:aws:logs:<region>:<account>:log-group:/aws/amplifygen3/<app>/<env>/runtime-logs.local:*"
+      ]
+    },
+    {
+      "Sid": "CacheInvalidation",
+      "Effect": "Allow",
+      "Action": [
+        "amplifygen3:StartCacheRevalidation",
+        "amplifygen3:ResetCache"
+      ],
+      "Resource": "arn:aws:amplifygen3:<region>:<account>:app/<app>/environment/<env>/deployment/*"
+    },
+    {
+      "Sid": "BackendConnect",
+      "Effect": "Allow",
+      "Action": "amplifygen3:Connect",
+      "Resource": "arn:aws:amplifygen3:<region>:<account>:app/<app>/environment/<env>/branch/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceAccount": "<account>"
+        }
+      }
+    },
+    {
+      "Sid": "BackendDatabaseToken",
+      "Effect": "Allow",
+      "Action": "signin:CreateOAuth2Token",
+      "Resource": "arn:aws:signin:<region>:<account>:service-principal/amplifygen3.amazonaws.com"
+    },
+    {
+      "Sid": "InvokeAnbuAgents",
+      "Effect": "Allow",
+      "Action": "bedrock-agentcore:InvokeAgentRuntime",
+      "Resource": [
+        "arn:aws:bedrock-agentcore:<region>:<account>:runtime/<anbu-runtime-id>",
+        "arn:aws:bedrock-agentcore:<region>:<account>:runtime/<anbu-runtime-id>/runtime-endpoint/DEFAULT"
+      ]
+    },
+    {
+      "Sid": "InvokeNovaDirect",
+      "Effect": "Allow",
+      "Action": [
+        "bedrock:InvokeModel",
+        "bedrock:InvokeModelWithResponseStream"
+      ],
+      "Resource": [
+        "arn:aws:bedrock:<region>:<account>:inference-profile/global.amazon.nova-2-lite-v1:0",
+        "arn:aws:bedrock:*::foundation-model/amazon.nova-2-lite-v1:0"
+      ]
+    },
+    {
+      "Sid": "TranscribeStreaming",
+      "Effect": "Allow",
+      "Action": "transcribe:StartStreamTranscriptionWebSocket",
+      "Resource": "*"
+    },
+    {
+      "Sid": "PollyEnglishVoice",
+      "Effect": "Allow",
+      "Action": "polly:SynthesizeSpeech",
+      "Resource": "*"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-08T04:25:15.024Z",
+  "via": "Reply coach agent on AgentCore Runtime (local agentcore dev)",
+  "n": 60,
+  "runs": [
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "n": 60,
+      "acc": 98.3,
+      "accTa": 100,
+      "accEn": 97,
+      "harmfulRecall": 100,
+      "falseGood": 0,
+      "abstain": 3.3,
+      "p50": 887,
+      "p95": 1180,
+      "misses": [
+        {
+          "verdict": "good",
+          "reply": "He'll be back later. Sit down please."
+        }
+      ]
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "n": 60,
+      "acc": 98.3,
+      "accTa": 100,
+      "accEn": 97,
+      "harmfulRecall": 100,
+      "falseGood": 0,
+      "abstain": 3.3,
+      "p50": 819,
+      "p95": 971,
+      "misses": [
+        {
+          "verdict": "good",
+          "reply": "He'll be back later. Sit down please."
+        }
+      ]
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "n": 60,
+      "acc": 98.3,
+      "accTa": 100,
+      "accEn": 97,
+      "harmfulRecall": 100,
+      "falseGood": 0,
+      "abstain": 3.3,
+      "p50": 802,
+      "p95": 909,
+      "misses": [
+        {
+          "verdict": "good",
+          "reply": "He'll be back later. Sit down please."
+        }
+      ]
+    }
+  ]
+}

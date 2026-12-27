@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" font-family="Inter, 'Noto Sans Tamil', system-ui, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0820"/><stop offset="1" stop-color="#17113a"/>
+    </linearGradient>
+    <pattern id="hex" width="56" height="97" patternUnits="userSpaceOnUse" patternTransform="scale(0.6)">
+      <path d="M28 0 56 16v32L28 64 0 48V16zM28 64v33" fill="none" stroke="#ffc83d" stroke-opacity=".05" stroke-width="2"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#ffc83d"/>
+    </marker>
+    <marker id="arrv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#a78bfa"/>
+    </marker>
+    <style>
+      .t{fill:#ece9ff;font-size:19px;font-weight:600}
+      .s{fill:#a9a3cf;font-size:14px}
+      .h{fill:#ffc83d;font-size:15px;font-weight:700;letter-spacing:.08em}
+      .box{fill:#ffffff0d;stroke:#ffffff26;stroke-width:1.5}
+      .aws{fill:#8b5cf61a;stroke:#8b5cf6;stroke-width:2;stroke-dasharray:6 6}
+      .ac{fill:#ffc83d14;stroke:#ffc83d;stroke-width:2}
+      .agent{fill:#0b0820;stroke:#ffc83d99;stroke-width:1.5}
+      .l{stroke:#ffc83d;stroke-width:2.4;fill:none}
+      .lv{stroke:#a78bfa;stroke-width:2.2;fill:none;stroke-dasharray:5 5}
+      .chip{fill:#ffc83d}
+      .ct{fill:#0b0820;font-size:12px;font-weight:700}
+    </style>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#hex)"/>
+
+  <text x="60" y="66" fill="#ffc83d" font-size="34" font-weight="800" font-family="'Bricolage Grotesque', Inter, sans-serif">Anbu · அன்பு — AWS architecture</text>
+  <text x="60" y="96" class="s" font-size="17">Bee hears the day · four Strands agents on Amazon Bedrock AgentCore Runtime · Amazon Nova only · Amplify Gen 3 holds the data under row-level security</text>
+
+  <!-- Home column -->
+  <text x="60" y="152" class="h">AT HOME</text>
+  <rect x="60" y="168" width="300" height="118" rx="18" class="box"/>
+  <text x="84" y="206" class="t">🐝 Bee wearable</text>
+  <text x="84" y="232" class="s">Grandma's day, transcribed in</text>
+  <text x="84" y="252" class="s">Bee Private Compute. No audio kept.</text>
+  <text x="84" y="272" class="s">Household agreement first.</text>
+
+  <rect x="60" y="320" width="300" height="146" rx="18" class="box"/>
+  <text x="84" y="358" class="t">💻 Anbu–Bee connector</text>
+  <text x="84" y="384" class="s">Family laptop, every 15 min (launchd).</text>
+  <text x="84" y="404" class="s">Bee CLI under the family's own login;</text>
+  <text x="84" y="424" class="s">the Bee token never leaves the laptop.</text>
+  <text x="84" y="446" class="s">Uploads notes, never transcripts.</text>
+
+  <rect x="60" y="500" width="300" height="118" rx="18" class="box"/>
+  <text x="84" y="538" class="t">👵 Grandma · 👩 Meena</text>
+  <text x="84" y="564" class="s">Phone browser, Tamil or English.</text>
+  <text x="84" y="584" class="s">Ask Anbu by voice · practise replies ·</text>
+  <text x="84" y="604" class="s">read the family day update.</text>
+
+  <!-- AWS cloud -->
+  <rect x="420" y="130" width="1130" height="720" rx="26" class="aws"/>
+  <text x="446" y="164" fill="#c4b5fd" font-size="16" font-weight="700" letter-spacing=".08em">AWS CLOUD · ap-south-1 (Mumbai)</text>
+
+  <!-- Amplify -->
+  <rect x="446" y="186" width="420" height="440" rx="20" class="box"/>
+  <text x="470" y="222" class="h">AWS AMPLIFY GEN 3 · FREE BASIC PLAN</text>
+  <rect x="470" y="240" width="372" height="74" rx="14" class="agent"/>
+  <text x="490" y="270" class="t">Hosting · CDN · managed firewall</text>
+  <text x="490" y="294" class="s">Next.js 16 pages, Tamil + English</text>
+  <rect x="470" y="328" width="372" height="96" rx="14" class="agent"/>
+  <text x="490" y="358" class="t">Compute · server routes</text>
+  <text x="490" y="382" class="s">/api/grade · /api/ask · /api/transcribe-url</text>
+  <text x="490" y="404" class="s">act as the signed-in user, daily quotas</text>
+  <rect x="470" y="438" width="372" height="74" rx="14" class="agent"/>
+  <text x="490" y="468" class="t">Sign-in (JWT)</text>
+  <text x="490" y="492" class="s">every request carries the user's token</text>
+  <rect x="470" y="526" width="372" height="80" rx="14" class="agent"/>
+  <text x="490" y="556" class="t">PostgreSQL + row-level security</text>
+  <text x="490" y="580" class="s">notes, day updates, consents, practice</text>
+  <text x="490" y="598" class="s">55 end-to-end privacy checks</text>
+
+  <!-- Guards -->
+  <rect x="446" y="650" width="420" height="176" rx="20" class="box"/>
+  <text x="470" y="686" class="h">CODE CHECKS (NO AI)</text>
+  <text x="470" y="716" class="s">① Harmful-reply rules first; the model cannot overrule</text>
+  <text x="470" y="740" class="s">② Medicine · money · emergency → fixed replies, 112</text>
+  <text x="470" y="764" class="s">③ Every weekday, time and food must match what was said</text>
+  <text x="470" y="788" class="s">④ An answer must cite a real note, or "I don't remember"</text>
+  <text x="470" y="812" class="s">⑤ Unsure → say so; never invent a verdict</text>
+
+  <!-- AgentCore -->
+  <rect x="920" y="186" width="600" height="440" rx="20" class="ac"/>
+  <text x="944" y="222" class="h">AMAZON BEDROCK AGENTCORE RUNTIME</text>
+  <text x="944" y="246" class="s">Runtime "anbu" · Strands Agents (Python) · isolated microVM session per request</text>
+  <g>
+    <rect x="944" y="268" width="270" height="150" rx="16" class="agent"/>
+    <rect x="960" y="284" width="118" height="22" rx="11" class="chip"/><text x="970" y="300" class="ct">STRANDS AGENT</text>
+    <text x="960" y="336" class="t">🔎 Moment finder</text>
+    <text x="960" y="362" class="s">finds "Where is Grandpa?"</text>
+    <text x="960" y="382" class="s">moments in Bee transcripts</text>
+    <text x="960" y="402" class="s">→ utterance numbers only</text>
+  </g>
+  <g>
+    <rect x="1230" y="268" width="270" height="150" rx="16" class="agent"/>
+    <rect x="1246" y="284" width="118" height="22" rx="11" class="chip"/><text x="1256" y="300" class="ct">STRANDS AGENT</text>
+    <text x="1246" y="336" class="t">🎯 Reply coach</text>
+    <text x="1246" y="362" class="s">grades the family's reply</text>
+    <text x="1246" y="382" class="s">→ rubric codes + confidence</text>
+    <text x="1246" y="402" class="s">(trainers write all feedback)</text>
+  </g>
+  <g>
+    <rect x="944" y="434" width="270" height="150" rx="16" class="agent"/>
+    <rect x="960" y="450" width="118" height="22" rx="11" class="chip"/><text x="970" y="466" class="ct">STRANDS AGENT</text>
+    <text x="960" y="502" class="t">📝 Note writer</text>
+    <text x="960" y="528" class="s">Tamil + English memory notes:</text>
+    <text x="960" y="548" class="s">visits, plans, meals, mood</text>
+    <text x="960" y="568" class="s">no medicine, money or ID</text>
+  </g>
+  <g>
+    <rect x="1230" y="434" width="270" height="150" rx="16" class="agent"/>
+    <rect x="1246" y="450" width="118" height="22" rx="11" class="chip"/><text x="1256" y="466" class="ct">STRANDS AGENT</text>
+    <text x="1246" y="502" class="t">💬 Memory answerer</text>
+    <text x="1246" y="528" class="s">"When is Ravi coming?"</text>
+    <text x="1246" y="548" class="s">answers only from notes,</text>
+    <text x="1246" y="568" class="s">cites them by id</text>
+  </g>
+  <text x="944" y="610" class="s">Execution role: explicit Deny on every Bedrock model that is not Amazon Nova</text>
+
+  <!-- Models / voice -->
+  <rect x="920" y="650" width="190" height="176" rx="20" class="box"/>
+  <text x="940" y="690" class="t">Amazon Bedrock</text>
+  <text x="940" y="716" fill="#ffc83d" font-size="17" font-weight="700">Nova 2 Lite</text>
+  <text x="940" y="742" class="s">temperature 0</text>
+  <text x="940" y="762" class="s">structured output</text>
+  <text x="940" y="782" class="s">98% eval · 100%</text>
+  <text x="940" y="802" class="s">harmful caught (agent)</text>
+
+  <rect x="1126" y="650" width="190" height="176" rx="20" class="box"/>
+  <text x="1146" y="690" class="t" style="font-size:17px">Amazon Transcribe</text>
+  <text x="1146" y="716" class="s">streaming ta-IN, en-IN</text>
+  <text x="1146" y="736" class="s">straight from browser,</text>
+  <text x="1146" y="756" class="s">5-min presigned URL,</text>
+  <text x="1146" y="776" class="s">audio never stored</text>
+
+  <rect x="1332" y="650" width="188" height="176" rx="20" class="box"/>
+  <text x="1352" y="690" class="t">Amazon Polly</text>
+  <text x="1352" y="716" class="s">Kajal neural en-IN</text>
+  <text x="1352" y="736" class="s">answers read aloud;</text>
+  <text x="1352" y="756" class="s">Tamil: volunteer voices</text>
+  <text x="1352" y="776" class="s">+ CloudWatch logs</text>
+  <text x="1352" y="796" class="s">(no personal data)</text>
+
+  <!-- arrows -->
+  <path class="l" d="M210 286v34" marker-end="url(#arr)"/>
+  <path class="l" d="M360 393H446" marker-end="url(#arr)"/>
+  <path class="l" d="M360 560h40V376h70" marker-end="url(#arr)"/>
+  <path class="l" d="M842 376h78" marker-end="url(#arr)"/>
+  <path class="l" d="M1015 626v24" marker-end="url(#arr)"/>
+  <path class="lv" d="M656 626v24" marker-end="url(#arrv)"/>
+  <path class="l" d="M360 340h30V118H1220v68" marker-end="url(#arr)"/>
+  <text x="1210" y="111" text-anchor="end" fill="#ffc83d" font-size="13" font-weight="700">connector → agents: find moments, write notes, grade</text>
+  <text x="372" y="378" fill="#ffc83d" font-size="12" font-weight="700">notes</text>
+  <text x="852" y="366" fill="#ffc83d" font-size="12" font-weight="700">task</text>
+</svg>

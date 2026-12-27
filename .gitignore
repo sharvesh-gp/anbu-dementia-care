@@ -1,0 +1,78 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+/.amplify/
+
+.secrets/
+/amplify.local.json
+!.env.example
+.playwright-cli/
+
+# demo video build outputs (regenerate with video/build.py)
+/video/segs/
+/video/captions/
+/video/slides/
+/video/frames/
+/video/vo/
+/video/marks/
+/video/clips/
+/video/render-captions.js
+
+# demo video: keep the scripts, not the media (large; regenerate with video/render-all.sh + video/assemble.mjs)
+/video/*.mp4
+/video/*.m4a
+/video/audio/
+/video/shots/
+/video/stills/
+/video/chk/
+/video/*.log
+/video/filter.txt
+# blog drafts (contain real Bee output); added to the repo after the hackathon results
+/blog-assets/
+/.amplifyignore.bak
+
+# stale screenshots from the first theme (8 Dec); kept locally, not published
+/docs/screens-old/
+
+.setup-tmp/
+
+# old demo video (15 Dec); the current one is on YouTube. Kept locally for the CloudFront site.
+/site/assets/anbu-demo.mp4

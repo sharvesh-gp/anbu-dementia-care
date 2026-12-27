@@ -1,0 +1,99 @@
+1
+00:00:00,800 --> 00:00:05,348
+Every evening at six, Grandma stands at the door and asks the same question.
+
+2
+00:00:05,348 --> 00:00:11,055
+Grandma: Where is your grandpa? He still hasn't come home... I'm scared.
+
+3
+00:00:11,105 --> 00:00:15,797
+Dev: Grandma, I've told you ten times, Grandpa isn't coming. Don't you remember?
+
+4
+00:00:15,797 --> 00:00:19,841
+Dev loves her. But nobody ever taught him what to say.
+
+5
+00:00:20,391 --> 00:00:24,843
+Rewind. The same evening. A different answer.
+
+6
+00:00:25,143 --> 00:00:31,731
+Dev: You're worried about Grandpa, aren't you, Grandma? Come, let's sit by his photo and have some tea.
+
+7
+00:00:31,831 --> 00:00:37,016
+Grandma: Tea... yes. That would be nice, my dear.
+
+8
+00:00:37,066 --> 00:00:40,582
+Nothing in the room changed. Only the words.
+
+9
+00:00:41,082 --> 00:00:44,670
+Meet Anbu. Anbu means love, in Tamil.
+
+10
+00:00:45,020 --> 00:00:56,048
+It is a practice space for family caregivers of people living with dementia, in Tamil and English. Not a chatbot that lectures. A place to rehearse the hard moments, before they happen.
+
+11
+00:00:56,498 --> 00:01:06,134
+Choose a situation. Hear Grandma say it, in a voice from Amazon Polly. Then reply out loud, and Amazon Transcribe turns your words into text.
+
+12
+00:01:06,384 --> 00:01:22,332
+Anbu gives one kind correction. What worked. What to avoid, like arguing, or testing her memory. Amazon Nova reads your reply, but it only chooses from a fixed set of codes. The advice you read is written in advance, never improvised by the model.
+
+13
+00:01:22,882 --> 00:01:33,262
+Real life is the best teacher. Dev wears a Bee, a small wearable that turns the day into text. But a Bee hears everything. So Anbu starts with consent.
+
+14
+00:01:33,362 --> 00:01:38,126
+Until the family agrees, nothing is read from the Bee, and nothing is sent to a model.
+
+15
+00:01:38,326 --> 00:01:44,794
+After that, a connector on Dev's own computer looks for moments that match a practice situation, and grades Dev's reply.
+
+16
+00:01:44,744 --> 00:01:53,300
+Anbu saves only the two lines, and a short note. Never the full conversation. Long numbers, like an OTP, are masked.
+
+17
+00:01:53,500 --> 00:01:59,728
+And it keeps listening. The Bee page shows when it last checked, and new moments appear by themselves.
+
+18
+00:02:00,328 --> 00:02:07,420
+Short notes, like who is visiting on Sunday, go to the family circle, in Tamil and English, so everyone knows what Grandma knows.
+
+19
+00:02:08,070 --> 00:02:11,250
+And when Grandma asks, Anbu remembers for her.
+
+20
+00:02:11,400 --> 00:02:13,424
+Grandma: Who is coming to see me?
+
+21
+00:02:13,524 --> 00:02:17,136
+Anbu: Meera and the children are coming to see you on Sunday morning.
+
+22
+00:02:17,236 --> 00:02:20,128
+It answers only from what the Bee really heard.
+
+23
+00:02:20,778 --> 00:02:29,958
+Four agents are written for Amazon Bedrock AgentCore, and tested offline. Today the app calls Amazon Nova directly, and the cloud deployment is next.
+
+24
+00:02:30,108 --> 00:02:36,984
+Anbu is a practice tool, not medical advice. Its lessons are drafts, waiting for a clinician to review.
+
+25
+00:02:37,184 --> 00:02:41,948
+Anbu. Because the right words, said with love, can be practised.

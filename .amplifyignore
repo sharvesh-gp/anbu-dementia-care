@@ -1,0 +1,24 @@
+# Not needed to build or run the app; keeps the upload small and keeps personal material out of it.
+.secrets/
+.env*
+cache/
+video/
+blog-assets/
+docs/
+evals/results*/
+amplify.local.json
+*.log
+tsconfig.tsbuildinfo
+
+.setup-tmp/
+
+# not needed by the app build
+site/
+infra/
+anbuagents/
+evals/
+tests/
+scripts/
+*.tsbuildinfo
+.next/
+node_modules/

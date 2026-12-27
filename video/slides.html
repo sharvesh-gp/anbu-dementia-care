@@ -1,0 +1,126 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --night:#0b0820; --honey:#ffc83d; --violet:#8b5cf6; --ink:#ece9ff; --muted:#a9a3cf; --line:#ffffff22; --good:#34d399; --bad:#fb7185; }
+  * { box-sizing:border-box; margin:0; }
+  html,body { width:1920px; height:1080px; overflow:hidden; background:var(--night); color:var(--ink); font-family:Inter,"Noto Sans Tamil",sans-serif; }
+  .stage { position:absolute; inset:0; padding:90px 120px; background:radial-gradient(1100px 700px at 85% -10%, #8b5cf640, transparent), radial-gradient(900px 600px at -10% 110%, #ffc83d1f, transparent), linear-gradient(#0b0820,#17113a); }
+  .stage::before { content:""; position:absolute; inset:0; opacity:.07; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 0 56 16v32L28 64 0 48V16zM28 64v33' fill='none' stroke='%23ffc83d' stroke-width='2'/%3E%3C/svg%3E"); }
+  .stage > * { position:relative; }
+  h1,h2,.big { font-family:"Bricolage Grotesque",Inter,sans-serif; font-weight:800; line-height:1.08; }
+  .ta { font-family:"Noto Sans Tamil",Inter,sans-serif; }
+  .honey { color:var(--honey); } .muted { color:var(--muted); }
+  .tag { display:inline-block; padding:8px 18px; border-radius:999px; border:1px solid var(--line); color:var(--muted); font-size:24px; }
+  .chip { display:inline-block; background:var(--honey); color:var(--night); font-weight:800; font-size:18px; letter-spacing:.06em; padding:5px 14px; border-radius:999px; }
+  .bee { width:140px; filter:drop-shadow(0 0 30px #ffc83d88); }
+  .center { display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; height:100%; gap:28px; }
+  .card { background:#ffffff0d; border:1px solid var(--line); border-radius:28px; padding:28px 32px; }
+  /* demo layout */
+  .demo { display:grid; grid-template-columns: 1fr 470px; gap:90px; align-items:center; height:100%; }
+  .phone { width:470px; height:956px; border-radius:58px; border:12px solid #241b52; overflow:hidden; box-shadow:0 40px 120px #000a, 0 0 0 2px #ffc83d44; background:#000; }
+  .phone img { width:100%; display:block; }
+  .step { font-size:26px; color:var(--honey); font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+  .demo h2 { font-size:72px; margin:18px 0 26px; }
+  .demo p.say { font-size:36px; line-height:1.4; color:#dcd8f7; }
+  .demo p.tasay { font-size:30px; line-height:1.5; color:var(--muted); margin-top:22px; }
+  .pills { display:flex; gap:12px; flex-wrap:wrap; margin-top:34px; }
+  .pills span { font-size:22px; padding:8px 16px; border-radius:999px; background:#8b5cf62e; border:1px solid #8b5cf6; color:#ddd6fe; }
+  .grid4 { display:grid; grid-template-columns:repeat(2,1fr); gap:26px; margin-top:40px; }
+  .agent { background:#0b0820; border:2px solid #ffc83d88; border-radius:26px; padding:28px 32px; }
+  .agent h3 { font-size:40px; margin:14px 0 8px; font-family:"Bricolage Grotesque",sans-serif; }
+  .agent p { font-size:25px; color:var(--muted); line-height:1.4; }
+  table { border-collapse:collapse; width:100%; font-size:30px; margin-top:24px; }
+  td,th { padding:16px 22px; border-bottom:1px solid var(--line); text-align:left; }
+  th { color:var(--honey); font-size:24px; }
+  tr.win td { color:var(--honey); font-weight:800; }
+  .flow { display:grid; grid-template-columns: 1.05fr 90px 1fr; gap:10px; align-items:center; margin-top:34px; }
+  .utt { font-size:24px; line-height:1.45; padding:10px 0; border-bottom:1px dashed #ffffff1c; }
+  .utt b { color:var(--muted); font-weight:600; font-size:18px; display:block; }
+  .utt.drop { color:#fb7185; text-decoration:line-through; text-decoration-color:#fb718599; }
+  .note { font-size:25px; line-height:1.4; padding:12px 0; border-bottom:1px dashed #ffffff1c; }
+  .note::before { content:"✓ "; color:var(--good); font-weight:800; }
+  .note.no { color:#fb7185; } .note.no::before { content:"✕ "; color:#fb7185; }
+  .arrow { font-size:80px; color:var(--honey); text-align:center; }
+</style></head>
+<body>
+<div class="stage" id="s"></div>
+<script>
+const BEE = `<svg class="bee" viewBox="0 0 64 64"><ellipse cx="22" cy="20" rx="12" ry="8" fill="#ece9ff" opacity=".55" transform="rotate(-25 22 20)"/><ellipse cx="42" cy="20" rx="12" ry="8" fill="#ece9ff" opacity=".55" transform="rotate(25 42 20)"/><ellipse cx="32" cy="38" rx="15" ry="18" fill="#ffc83d"/><path d="M18 34h28M17 42h30M20 50h24" stroke="#0b0820" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="18" r="7" fill="#0b0820"/><path d="M28 12 24 5M36 12l4-7" stroke="#0b0820" stroke-width="2.5" stroke-linecap="round"/></svg>`;
+const DEMO = {
+  "ask-en":   ["Live app · Ask Anbu", "“When is Ravi coming?”", "The Memory answerer replies only from Grandma's notes, and shows when it was said. Amazon Polly reads it aloud.", "", ["Memory answerer agent", "AgentCore Runtime", "Nova 2 Lite", "Amazon Polly"]],
+  "ask-ta":   ["Live app · Tamil", "“ரவி எப்போ வருவான்?”", "She can ask in Tamil too. Same notes, same checks.", "பாட்டி தமிழில் கேட்கலாம். Bee கேட்டதிலிருந்து மட்டும் பதில்.", ["Amazon Transcribe ta-IN", "Memory answerer agent"]],
+  "ask-medicine": ["Live app · Safety", "Medicine is never answered by AI", "Medicine, money and emergencies get fixed, reviewed replies and a call-family button.", "மருந்து, பணம், அவசரம் — AI பதில் சொல்லாது.", ["Code check, no model call"]],
+  "ask-unknown": ["Live app · Honesty", "“Did Priya call from Dubai?”", "No note says so. Anbu doesn't guess: “I don't remember that. Shall I call Meena?”", "தெரியாததை ஊகிக்காது.", ["Must cite a real note"]],
+  "family":   ["Live app · Family", "Grandma's day, for the family", "Ravi in Chennai sees a short update: meals, calls, plans. Built in code from verified notes, so a day or time can't change.", "", ["Note writer agent", "Postgres + row-level security"]],
+  "bee":      ["Live app · Bee moments", "Bee catches the hard moments", "“You stole my money!” Grandma's words, Meena's reply, found by the Moment finder. Only those two lines are kept.", "", ["Moment finder agent", "Household agreement"]],
+  "practice-bad":  ["Live app · Practice", "“Don't you remember?”", "Meena types the reply she really gave. Harmful-phrase rules catch it before any model: a gentle “try again”.", "“ஞாபகம் இல்லையா?” — மென்மையாக “மீண்டும் முயலுங்கள்”.", ["Rule layer first", "Trainer-written tip"]],
+  "practice-good": ["Live app · Practice", "Name the feeling, then redirect", "The Reply coach tags what she did well. Every tip and model reply was written by people, not by AI. It returns in 3 days.", "", ["Reply coach agent", "Nova 2 Lite", "Spaced practice"]],
+};
+const S = {
+  story: () => `<div class="center"><span class="tag">Illustrative story · synthetic demo family</span>${BEE}
+    <div class="big" style="font-size:96px">Every evening at six,<br>Grandma asks the same question.</div>
+    <div class="ta honey" style="font-size:64px;font-weight:700">“தாத்தா எங்கே? ரவி போன் பண்ணானா?”</div>
+    <div class="muted" style="font-size:38px">“Where is Grandpa? Did Ravi call?”</div></div>`,
+  number: () => `<div class="center"><div class="big honey" style="font-size:230px">8.8 million</div>
+    <div style="font-size:50px">Indians aged 60+ live with dementia</div>
+    <div class="muted" style="font-size:40px">16.9 million by 2036 · cared for at home, mostly by untrained family</div>
+    <div class="muted" style="font-size:24px;margin-top:20px">Source: LASI-DAD (Lee et al., 2023, PubMed 36637034)</div></div>`,
+  title: () => `<div class="center">${BEE.replace('class="bee"','class="bee" style="width:200px"')}
+    <div class="big" style="font-size:150px">Anbu <span class="ta honey">அன்பு</span></div>
+    <div style="font-size:56px">Bee hears the day. <span class="honey">Anbu remembers it for Grandma.</span></div>
+    <div class="muted" style="font-size:34px">Amazon Bee · AWS Amplify Gen 3 · Bedrock AgentCore · Strands Agents · Amazon Nova</div></div>`,
+  bee: () => `<div class="step" style="font-size:26px;color:var(--honey);font-weight:700;letter-spacing:.12em">AT HOME · ANBU–BEE CONNECTOR</div>
+    <h2 style="font-size:66px;margin-top:14px">Bee's transcript stays home. Only short notes leave.</h2>
+    <div class="flow">
+      <div class="card"><div class="muted" style="font-size:22px;margin-bottom:8px">🐝 Bee transcript (on the family laptop)</div>
+        <div class="utt ta"><b>Grandma</b>ஹலோ ரவி, எப்படி இருக்க கண்ணா?</div>
+        <div class="utt ta"><b>Ravi</b>இந்த ஞாயிற்றுக்கிழமை காலையில உங்களைப் பார்க்க வரேன்.</div>
+        <div class="utt ta"><b>Ravi</b>வியாழக்கிழமை காலை 10 மணிக்கு டாக்டர் அப்பாயின்ட்மென்ட்…</div>
+        <div class="utt ta drop"><b>Grandma</b>என் OTP 482913 சொல்லட்டுமா? பேங்க்ல இருந்து கால் வந்துச்சு.</div>
+        <div class="utt ta"><b>Meena</b>பாட்டி, இட்லியும் சட்னியும் ரெடி.</div></div>
+      <div class="arrow">→<div style="font-size:20px;color:var(--ink)"><span class="chip" style="font-size:14px">Note writer</span></div></div>
+      <div class="card"><div class="muted" style="font-size:22px;margin-bottom:8px">📝 Memory notes (Tamil + English), checked against the words</div>
+        <div class="note">Ravi will visit Grandma on Sunday morning.</div>
+        <div class="note">Doctor appointment on Thursday at 10 AM; Meena will go with her.</div>
+        <div class="note">Idli and chutney for breakfast with Meena.</div>
+        <div class="note no">OTP and bank call: never stored</div></div>
+    </div>`,
+  agents: () => `<div class="step" style="font-size:26px;color:var(--honey);font-weight:700;letter-spacing:.12em">AMAZON BEDROCK AGENTCORE RUNTIME</div>
+    <h2 style="font-size:76px;margin-top:14px">Four agents, built with Strands Agents</h2>
+    <div class="muted" style="font-size:30px;margin-top:10px">All on Amazon Nova 2 Lite · temperature 0 · typed results · plain code picks the agent and checks every answer</div>
+    <div class="grid4">
+      <div class="agent"><span class="chip">STRANDS AGENT</span><h3>🔎 Moment finder</h3><p>Finds “Where is Grandpa?” moments in Bee transcripts. Returns utterance numbers only.</p></div>
+      <div class="agent"><span class="chip">STRANDS AGENT</span><h3>🎯 Reply coach</h3><p>Tags the family's reply with rubric codes and a confidence. Unsure → says so.</p></div>
+      <div class="agent"><span class="chip">STRANDS AGENT</span><h3>📝 Note writer</h3><p>Short Tamil + English notes. No medicine, money or ID. Unverified day or time → dropped.</p></div>
+      <div class="agent"><span class="chip">STRANDS AGENT</span><h3>💬 Memory answerer</h3><p>Answers only from notes and cites them. No real note → “I don't remember that.”</p></div>
+    </div>`,
+  arch: () => `<img src="../site/assets/architecture.svg" style="position:absolute;inset:0;width:1920px;height:1080px">`,
+  "aws-arch": () => `<div style="position:absolute;inset:0;background:#fff;display:flex;align-items:center;justify-content:center"><img src="../site/assets/aws-architecture.png" style="width:1880px"></div>`,
+  trust: () => `<div class="step" style="font-size:26px;color:var(--honey);font-weight:700;letter-spacing:.12em">IT KNOWS WHEN IT DOESN'T KNOW</div>
+    <h2 style="font-size:76px;margin-top:14px">Tested, not guessed</h2>
+    <div class="muted" style="font-size:30px">60 labelled family replies (27 Tamil, 33 English) · rules → Nova → abstain · 8 Dec 2026</div>
+    <table><tr><th>Model</th><th>Accuracy</th><th>Tamil</th><th>Harmful caught</th><th>Harmful called “good”</th></tr>
+      <tr><td>Nova Micro</td><td>65%</td><td>56%</td><td>33%</td><td>8</td></tr>
+            <tr><td>Nova Lite</td><td>82%</td><td>78%</td><td>67%</td><td>3</td></tr>
+            <tr><td>Nova Pro</td><td>92%</td><td>89%</td><td>86%</td><td>2</td></tr>
+            <tr><td>Nova 2 Lite, direct call</td><td>92%</td><td>96%</td><td>95%</td><td>1</td></tr>
+            <tr class="win"><td>Nova 2 Lite, Reply coach agent ✓ (3 runs)</td><td>98%</td><td>100%</td><td>100%</td><td>0</td></tr></table>
+    <div style="display:flex;gap:26px;margin-top:40px;font-size:30px">
+      <div class="card">55 / 55 end-to-end privacy checks</div><div class="card">≈ $13 / month for 200 families</div><div class="card">Not medical advice · 112 in an emergency</div></div>`,
+  close: () => `<div class="center">${BEE}
+    <div class="big" style="font-size:100px">So Grandma can ask again,<br>and again,</div>
+    <div class="big honey" style="font-size:100px">and always get a kind answer.</div>
+    <div class="ta" style="font-size:52px;font-weight:700">அன்பு · Anbu</div>
+    <div class="muted" style="font-size:30px">Built on AWS Amplify Gen 3 · Amazon Bedrock AgentCore · Strands Agents · Amazon Nova · Amazon Bee</div></div>`,
+};
+function demo(key, frame) {
+  const [step, title, say, tasay, pills] = DEMO[key];
+  return `<div class="demo"><div><div class="step">${step}</div><h2>${title}</h2><p class="say">${say}</p>${tasay ? `<p class="tasay ta">${tasay}</p>` : ""}
+    <div class="pills">${pills.map((p) => `<span>${p}</span>`).join("")}</div></div>
+    <div class="phone"><img src="frames/${frame}.png"></div></div>`;
+}
+const [kind, a, b] = decodeURIComponent(location.hash.slice(1)).split(":");
+document.getElementById("s").innerHTML = kind === "demo" ? demo(a, b) : S[kind]();
+</script>
+</body></html>

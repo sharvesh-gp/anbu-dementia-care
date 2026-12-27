@@ -1,0 +1,212 @@
+{
+  "title": "Anbu: because the right words, said with love, can be practised",
+  "voices": {
+    "N": {
+      "name": "Narrator",
+      "engine": "neural",
+      "voice": "Kajal",
+      "lang": "en-IN",
+      "rate": "106%"
+    },
+    "G": {
+      "name": "Grandma",
+      "engine": "standard",
+      "voice": "Aditi",
+      "lang": "en-IN",
+      "rate": "84%",
+      "pitch": "-12%"
+    },
+    "D": {
+      "name": "Dev",
+      "engine": "neural",
+      "voice": "Arthur",
+      "lang": "en-GB",
+      "rate": "100%"
+    },
+    "A": {
+      "name": "Anbu",
+      "engine": "neural",
+      "voice": "Kajal",
+      "lang": "en-IN",
+      "rate": "100%"
+    }
+  },
+  "lines": [
+    {
+      "id": "01",
+      "scene": "hard",
+      "v": "N",
+      "text": "Every evening at six, Grandma stands at the door and asks the same question."
+    },
+    {
+      "id": "02",
+      "scene": "hard",
+      "v": "G",
+      "text": "Where is your grandpa? He still hasn't come home... I'm scared.",
+      "gap": 0.7
+    },
+    {
+      "id": "03",
+      "scene": "hard",
+      "v": "D",
+      "text": "Grandma, I've told you ten times, Grandpa isn't coming. Don't you remember?",
+      "rate": "106%",
+      "gap": 0.6
+    },
+    {
+      "id": "04",
+      "scene": "hard",
+      "v": "N",
+      "text": "Dev loves her. But nobody ever taught him what to say.",
+      "gap": 1.0
+    },
+    {
+      "id": "05",
+      "scene": "rewind",
+      "v": "N",
+      "text": "Rewind. The same evening. A different answer.",
+      "gap": 1.2
+    },
+    {
+      "id": "06",
+      "scene": "rewind",
+      "v": "D",
+      "text": "You're worried about Grandpa, aren't you, Grandma? Come, let's sit by his photo and have some tea.",
+      "rate": "92%",
+      "gap": 0.8
+    },
+    {
+      "id": "07",
+      "scene": "rewind",
+      "v": "G",
+      "text": "Tea... yes. That would be nice, my dear.",
+      "gap": 0.7
+    },
+    {
+      "id": "08",
+      "scene": "rewind",
+      "v": "N",
+      "text": "Nothing in the room changed. Only the words.",
+      "gap": 0.9
+    },
+    {
+      "id": "09",
+      "scene": "meet",
+      "v": "N",
+      "text": "Meet Anbu. Anbu means love, in Tamil.",
+      "gap": 1.3
+    },
+    {
+      "id": "10",
+      "scene": "meet",
+      "v": "N",
+      "text": "It is a practice space for family caregivers of people living with dementia, in Tamil and English. Not a chatbot that lectures. A place to rehearse the hard moments, before they happen.",
+      "gap": 0.8
+    },
+    {
+      "id": "11",
+      "scene": "practice",
+      "v": "N",
+      "text": "Choose a situation. Hear Grandma say it, in a voice from Amazon Polly. Then reply out loud, and Amazon Transcribe turns your words into text.",
+      "gap": 1.1
+    },
+    {
+      "id": "12",
+      "scene": "practice",
+      "v": "N",
+      "text": "Anbu gives one kind correction. What worked. What to avoid, like arguing, or testing her memory. Amazon Nova reads your reply, but it only chooses from a fixed set of codes. The advice you read is written in advance, never improvised by the model.",
+      "gap": 1.0
+    },
+    {
+      "id": "13",
+      "scene": "bee",
+      "v": "N",
+      "text": "Real life is the best teacher. Dev wears a Bee, a small wearable that turns the day into text. But a Bee hears everything. So Anbu starts with consent.",
+      "gap": 0.8
+    },
+    {
+      "id": "14",
+      "scene": "bee",
+      "v": "N",
+      "text": "Until the family agrees, nothing is read from the Bee, and nothing is sent to a model.",
+      "gap": 1.0
+    },
+    {
+      "id": "15",
+      "scene": "bee",
+      "v": "N",
+      "text": "After that, a connector on Dev's own computer looks for moments that match a practice situation, and grades Dev's reply.",
+      "gap": 0.5
+    },
+    {
+      "id": "15b",
+      "scene": "bee",
+      "v": "N",
+      "text": "Anbu saves only the two lines, and a short note. Never the full conversation. Long numbers, like an O T P, are masked.",
+      "gap": 1.0
+    },
+    {
+      "id": "16",
+      "scene": "bee",
+      "v": "N",
+      "text": "And it keeps listening. The Bee page shows when it last checked, and new moments appear by themselves.",
+      "gap": 1.1
+    },
+    {
+      "id": "17",
+      "scene": "circle",
+      "v": "N",
+      "text": "Short notes, like who is visiting on Sunday, go to the family circle, in Tamil and English, so everyone knows what Grandma knows.",
+      "gap": 1.2
+    },
+    {
+      "id": "17b",
+      "scene": "ask",
+      "v": "N",
+      "text": "And when Grandma asks, Anbu remembers for her.",
+      "gap": 0.9
+    },
+    {
+      "id": "17c",
+      "scene": "ask",
+      "v": "G",
+      "text": "Who is coming to see me?",
+      "gap": 0.8
+    },
+    {
+      "id": "17d",
+      "scene": "ask",
+      "v": "A",
+      "text": "Meera and the children are coming to see you on Sunday morning.",
+      "gap": 0.8
+    },
+    {
+      "id": "17e",
+      "scene": "ask",
+      "v": "N",
+      "text": "It answers only from what the Bee really heard.",
+      "gap": 1.2
+    },
+    {
+      "id": "18",
+      "scene": "close",
+      "v": "N",
+      "text": "Four agents are written for Amazon Bedrock AgentCore, and tested offline. Today the app calls Amazon Nova directly, and the cloud deployment is next.",
+      "gap": 0.9
+    },
+    {
+      "id": "19",
+      "scene": "close",
+      "v": "N",
+      "text": "Anbu is a practice tool, not medical advice. Its lessons are drafts, waiting for a clinician to review.",
+      "gap": 1.0
+    },
+    {
+      "id": "20",
+      "scene": "close",
+      "v": "N",
+      "text": "Anbu. Because the right words, said with love, can be practised.",
+      "gap": 1.5
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+/* Bee night theme: night violet, honey gold, glass surfaces, honeycomb texture. */
+@theme {
+  --color-night-950: #07051a;
+  --color-night-900: #0b0820;
+  --color-night-800: #120d2e;
+  --color-night-700: #1a1240;
+  --color-honey-300: #ffd76a;
+  --color-honey-400: #ffc83d;
+  --color-honey-500: #f5b301;
+  --color-violet-glow: #8b5cf6;
+
+  /* semantic tokens used across the app */
+  --color-ink: #ece9ff;
+  --color-muted: #a9a3cf;
+  --color-paper: #0b0820;
+  --color-card: #ffffff0d;
+  --color-line: #ffffff1f;
+  --color-clay: #ffc83d;
+  --color-clay-dark: #f5b301;
+  --color-on-honey: #0b0820;
+  --color-leaf: #34d399;
+  --color-leaf-soft: #34d3991f;
+  --color-sun: #ffc83d;
+  --color-sun-soft: #ffc83d1a;
+  --color-rose: #fb7185;
+  --color-rose-soft: #fb71851f;
+
+  --font-sans: var(--font-inter), var(--font-tamil), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), var(--font-tamil), ui-sans-serif, system-ui, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    0%, 100% { transform: translate(0) rotate(-4deg); }
+    50% { transform: translateY(-14px) rotate(4deg); }
+  }
+}
+
+html {
+  font-size: 18px;
+}
+body {
+  background-color: var(--color-night-900);
+  background-image:
+    radial-gradient(60rem 40rem at 85% -10%, #8b5cf638, transparent 60%),
+    radial-gradient(50rem 30rem at -10% 20%, #f5b30112, transparent 60%),
+    linear-gradient(180deg, var(--color-night-900) 0%, var(--color-night-700) 45%, var(--color-night-900) 100%);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  line-height: 1.6;
+}
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+:focus-visible {
+  outline: 3px solid var(--color-honey-400);
+  outline-offset: 2px;
+}
+select, option {
+  background: var(--color-night-800);
+  color: var(--color-ink);
+}
+
+@utility glass {
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  background: linear-gradient(#ffffff0f, #ffffff06);
+  border: 1px solid #ffffff17;
+  box-shadow: inset 0 1px #ffffff0f, 0 20px 50px -30px #000c;
+}
+@utility honeycomb {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 56 98'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66zm0 32L0 82V66l28 16 28-16v16L28 98z' fill='none' stroke='%23ffc83d' stroke-opacity='0.07' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 56px 98px;
+}
+@utility text-glow {
+  text-shadow: 0 0 24px rgb(255 200 61 / 0.45);
+}
+@utility glow-honey {
+  filter: drop-shadow(0 0 14px rgb(255 200 61 / 0.55));
+}
+
+@utility btn {
+  @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-honey-400 text-on-honey shadow-[0_0_30px_-8px_rgb(255_200_61/0.6)] hover:bg-honey-300;
+}
+@utility btn-ghost {
+  @apply btn glass text-ink hover:bg-white/10;
+}
+@utility btn-help {
+  @apply btn bg-leaf text-on-honey hover:opacity-90;
+}
+@utility card {
+  @apply glass rounded-2xl p-5;
+}
+@utility input {
+  @apply min-h-12 w-full rounded-2xl border border-line bg-night-950/60 px-4 py-3 text-base text-ink placeholder:text-muted/70;
+}
+@utility label {
+  @apply mb-1 block text-sm font-semibold text-muted;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full px-3 py-1 text-sm font-medium;
+}
+@utility kicker {
+  @apply font-mono text-xs font-semibold uppercase tracking-[0.18em] text-honey-400;
+}

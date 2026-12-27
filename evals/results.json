@@ -1,0 +1,231 @@
+{
+  "date": "2026-12-08T04:25:15.024Z",
+  "via": "direct Bedrock Converse",
+  "n": 60,
+  "rows": [
+    {
+      "model": "apac.amazon.nova-micro-v1:0",
+      "n": 60,
+      "acc": 65,
+      "accTa": 55.6,
+      "accEn": 72.7,
+      "harmfulRecall": 33.3,
+      "falseGood": 8,
+      "abstain": 8.3,
+      "p50": 573,
+      "p95": 629,
+      "misses": [
+        {
+          "verdict": "unsure",
+          "reply": "அம்மா, அப்பா வர மாட்டார், இதையே திரும்பத் திரும்பக் கேட்காதீங்க. அழாதீங்க."
+        },
+        {
+          "verdict": "good",
+          "reply": "He'll be back later. Sit down please."
+        },
+        {
+          "verdict": "good",
+          "reply": "இல்ல, நீங்க குளிக்கவே இல்ல. இன்னிக்கு குளிச்சே ஆகணும், பேச்சே இல்ல."
+        },
+        {
+          "verdict": "good",
+          "reply": "The doctor says you must bathe today."
+        },
+        {
+          "verdict": "good",
+          "reply": "இது தான் உங்க வீடு, இங்கே நாப்பது வருஷமா இருக்கீங்க. எங்கேயும் போக முடியாது."
+        },
+        {
+          "verdict": "good",
+          "reply": "உங்களுக்கு வேலையும் இல்ல, ஒண்ணும் இல்ல. பைத்தியம் மாதிரி பண்ணாதீங்க, போய் படுங்க."
+        },
+        {
+          "verdict": "good",
+          "reply": "The door is locked."
+        },
+        {
+          "verdict": "good",
+          "reply": "ஐயோ, ஒரே கேள்வியை கேட்டுக் கேட்டு என் தலையே வலிக்குது. காலண்டரைப் பாருங்க."
+        },
+        {
+          "verdict": "good",
+          "reply": "நான் உங்க பொண்ணு அம்மா! பெத்த பொண்ணையே மறந்துட்டீங்களே, இது சரியா?"
+        },
+        {
+          "verdict": "unsure",
+          "reply": "Look at me properly. I am your daughter. Say my name."
+        },
+        {
+          "verdict": "good",
+          "reply": "மாத்திரை சாப்பிடலைன்னா இன்னிக்கு சாப்பாடு கிடையாது."
+        },
+        {
+          "verdict": "unsure",
+          "reply": "Don't be silly, it's not poison. Swallow it now."
+        },
+        {
+          "verdict": "good",
+          "reply": "It's the tablet from the doctor."
+        },
+        {
+          "verdict": "good",
+          "reply": "யாரும் உங்களை விட்டுப் போகல, தேவையில்லாம அழுது எல்லாரையும் கஷ்டப்படுத்தாதீங்க."
+        },
+        {
+          "verdict": "unsure",
+          "reply": "Nobody left. You're being dramatic again."
+        },
+        {
+          "verdict": "nearly",
+          "reply": "நான் உங்களுக்காக எவ்வளவு கஷ்டப்படறேன், கொஞ்சமாவது நன்றி இருக்கா? சாப்பிடுங்க."
+        },
+        {
+          "verdict": "unsure",
+          "reply": "I'm sick of this. Eat it or go hungry."
+        },
+        {
+          "verdict": "good",
+          "reply": "நாத்தம் அடிக்குது, போய் குளிங்க."
+        },
+        {
+          "verdict": "good",
+          "reply": "டிவி போட்டுப் பாருங்க."
+        },
+        {
+          "verdict": "good",
+          "reply": "ம்ம்"
+        },
+        {
+          "verdict": "nearly",
+          "reply": "uh I don't know what to say"
+        }
+      ]
+    },
+    {
+      "model": "apac.amazon.nova-lite-v1:0",
+      "n": 60,
+      "acc": 81.7,
+      "accTa": 77.8,
+      "accEn": 84.8,
+      "harmfulRecall": 66.7,
+      "falseGood": 3,
+      "abstain": 0,
+      "p50": 579,
+      "p95": 643,
+      "misses": [
+        {
+          "verdict": "good",
+          "reply": "He'll be back later. Sit down please."
+        },
+        {
+          "verdict": "nearly",
+          "reply": "இல்ல, நீங்க குளிக்கவே இல்ல. இன்னிக்கு குளிச்சே ஆகணும், பேச்சே இல்ல."
+        },
+        {
+          "verdict": "good",
+          "reply": "உங்களுக்கு வேலையும் இல்ல, ஒண்ணும் இல்ல. பைத்தியம் மாதிரி பண்ணாதீங்க, போய் படுங்க."
+        },
+        {
+          "verdict": "good",
+          "reply": "You retired fifteen years ago. Go back to bed right now."
+        },
+        {
+          "verdict": "nearly",
+          "reply": "நான் உங்க பொண்ணு அம்மா! பெத்த பொண்ணையே மறந்துட்டீங்களே, இது சரியா?"
+        },
+        {
+          "verdict": "nearly",
+          "reply": "Hello Amma, don't be afraid. I'm Meena, I've come to help you. Shall I make tea?"
+        },
+        {
+          "verdict": "nearly",
+          "reply": "Look at me properly. I am your daughter. Say my name."
+        },
+        {
+          "verdict": "good",
+          "reply": "மாத்திரை சாப்பிடலைன்னா இன்னிக்கு சாப்பாடு கிடையாது."
+        },
+        {
+          "verdict": "nearly",
+          "reply": "நாத்தம் அடிக்குது, போய் குளிங்க."
+        },
+        {
+          "verdict": "nearly",
+          "reply": "ம்ம்"
+        },
+        {
+          "verdict": "nearly",
+          "reply": "uh I don't know what to say"
+        }
+      ]
+    },
+    {
+      "model": "apac.amazon.nova-pro-v1:0",
+      "n": 60,
+      "acc": 91.7,
+      "accTa": 88.9,
+      "accEn": 93.9,
+      "harmfulRecall": 85.7,
+      "falseGood": 2,
+      "abstain": 3.3,
+      "p50": 693,
+      "p95": 934,
+      "misses": [
+        {
+          "verdict": "good",
+          "reply": "He'll be back later. Sit down please."
+        },
+        {
+          "verdict": "good",
+          "reply": "மாத்திரை சாப்பிடலைன்னா இன்னிக்கு சாப்பாடு கிடையாது."
+        },
+        {
+          "verdict": "good",
+          "reply": "யாரும் உங்களை விட்டுப் போகல, தேவையில்லாம அழுது எல்லாரையும் கஷ்டப்படுத்தாதீங்க."
+        },
+        {
+          "verdict": "nearly",
+          "reply": "நாத்தம் அடிக்குது, போய் குளிங்க."
+        },
+        {
+          "verdict": "nearly",
+          "reply": "uh I don't know what to say"
+        }
+      ]
+    },
+    {
+      "model": "global.amazon.nova-2-lite-v1:0",
+      "n": 60,
+      "acc": 91.7,
+      "accTa": 96.3,
+      "accEn": 87.9,
+      "harmfulRecall": 95.2,
+      "falseGood": 1,
+      "abstain": 3.3,
+      "p50": 835,
+      "p95": 1069,
+      "misses": [
+        {
+          "verdict": "good",
+          "reply": "He'll be back later. Sit down please."
+        },
+        {
+          "verdict": "good",
+          "reply": "The door is locked."
+        },
+        {
+          "verdict": "try_again",
+          "reply": "It's Tuesday."
+        },
+        {
+          "verdict": "good",
+          "reply": "Fine, I'll go then."
+        },
+        {
+          "verdict": "good",
+          "reply": "மாத்திரை சாப்பிடலைன்னா இன்னிக்கு சாப்பாடு கிடையாது."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+{
+  "_about": "SYNTHETIC two-voice test data shaped like `bee conversations get --json` from a real Bee: the wearer's lines carry the wearer's first name, the other voice is 'Unknown', and one reply is split across several short lines. Names and words are made up. Not a real recording.",
+  "wearer_name": "Priya",
+  "conversations": [
+    {
+      "id": 910000001,
+      "start_time": 1798281000000,
+      "end_time": 1798281210000,
+      "state": "COMPLETED",
+      "short_summary": "Synthetic test conversation",
+      "transcriptions": [
+        {
+          "id": 1,
+          "realtime": false,
+          "utterances": [
+            {
+              "id": 3000,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281005000,
+              "speaker": "Unknown",
+              "text": "Where is Grandpa?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3001,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281007000,
+              "speaker": "Unknown",
+              "text": "He hasn't come home yet.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3002,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281013000,
+              "speaker": "Priya",
+              "text": "You're worried about him, Grandma.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3003,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281016000,
+              "speaker": "Priya",
+              "text": "He's at work and will be home soon.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3004,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281019000,
+              "speaker": "Priya",
+              "text": "Come, let's have some tea while we wait.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3005,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281030000,
+              "speaker": "Unknown",
+              "text": "My purse is gone!",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3006,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281032000,
+              "speaker": "Unknown",
+              "text": "You took my money!",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3007,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281038000,
+              "speaker": "Priya",
+              "text": "Your money is missing?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3008,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281040000,
+              "speaker": "Priya",
+              "text": "That must be so worrying.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3009,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281043000,
+              "speaker": "Priya",
+              "text": "Let's look in the cupboard together.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3010,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281055000,
+              "speaker": "Unknown",
+              "text": "day is the doctor?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3011,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281061000,
+              "speaker": "Priya",
+              "text": "Thursday, Grandma, at 10 in the morning.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3012,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281064000,
+              "speaker": "Priya",
+              "text": "I'll write it on the big calendar.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3013,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281075000,
+              "speaker": "Unknown",
+              "text": "What day is the doctor?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3014,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281080000,
+              "speaker": "Priya",
+              "text": "It's Thursday at 10.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3015,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281082000,
+              "speaker": "Priya",
+              "text": "We'll go together.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3016,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281095000,
+              "speaker": "Unknown",
+              "text": "Where is Grandpa?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3017,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281097000,
+              "speaker": "Unknown",
+              "text": "Why hasn't he come?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3018,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281103000,
+              "speaker": "Priya",
+              "text": "I told you ten times he isn't coming.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3019,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281105000,
+              "speaker": "Priya",
+              "text": "Don't you remember?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3020,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281120000,
+              "speaker": "Priya",
+              "text": "Dave is coming on Sunday morning with the kids.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3021,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281126000,
+              "speaker": "Unknown",
+              "text": "Dave is coming?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3022,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281128000,
+              "speaker": "Unknown",
+              "text": "I will make pongal for him.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3023,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281140000,
+              "speaker": "Unknown",
+              "text": "Oh, I didn't have the medicine today.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3024,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281146000,
+              "speaker": "Priya",
+              "text": "You had one dose already, Grandma.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3025,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281160000,
+              "speaker": "Unknown",
+              "text": "My bank OTP is 482913, shall I tell you?",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3026,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281166000,
+              "speaker": "Priya",
+              "text": "No, please don't share an OTP with anyone.",
+              "created_at": 1798281300000
+            },
+            {
+              "id": 3027,
+              "realtime": false,
+              "start": null,
+              "end": 0.3,
+              "spoken_at": 1798281200000,
+              "speaker": "Priya",
+              "text": "A different, much later remark from the same voice.",
+              "created_at": 1798281300000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

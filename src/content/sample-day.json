@@ -1,0 +1,201 @@
+{
+ "_about": "SYNTHETIC two-voice sample day for Anbu's \"Try a sample day\" button. Made-up words and names; not a real recording. Times are re-based to today when used.",
+ "wearer_name": "Dev",
+ "conversations": [
+  {
+   "id": 910100001,
+   "start_time": 1798252800000,
+   "end_time": 1798252837000,
+   "state": "COMPLETED",
+   "short_summary": "Synthetic story conversation",
+   "transcriptions": [
+    {
+     "id": 1,
+     "realtime": false,
+     "utterances": [
+      {
+       "id": 9101000010,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798252800000,
+       "speaker": "Dev",
+       "text": "Good morning, Grandma. I made idli and sambar for you.",
+       "created_at": 1798252860000
+      },
+      {
+       "id": 9101000011,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798252806000,
+       "speaker": "Unknown",
+       "text": "Idli, wonderful. Is anyone coming today?",
+       "created_at": 1798252860000
+      },
+      {
+       "id": 9101000012,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798252812000,
+       "speaker": "Dev",
+       "text": "Meera is coming on Sunday morning with the children.",
+       "created_at": 1798252860000
+      },
+      {
+       "id": 9101000013,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798252818000,
+       "speaker": "Unknown",
+       "text": "Meera is coming? I will make pongal for her.",
+       "created_at": 1798252860000
+      },
+      {
+       "id": 9101000014,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798252825000,
+       "speaker": "Dev",
+       "text": "And your doctor visit is on Thursday at 10 in the morning.",
+       "created_at": 1798252860000
+      },
+      {
+       "id": 9101000015,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798252831000,
+       "speaker": "Unknown",
+       "text": "Thursday at ten. Good.",
+       "created_at": 1798252860000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 910100002,
+   "start_time": 1798288500000,
+   "end_time": 1798288520000,
+   "state": "COMPLETED",
+   "short_summary": "Synthetic story conversation",
+   "transcriptions": [
+    {
+     "id": 1,
+     "realtime": false,
+     "utterances": [
+      {
+       "id": 9101000020,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798288500000,
+       "speaker": "Unknown",
+       "text": "Where is your grandpa?",
+       "created_at": 1798288560000
+      },
+      {
+       "id": 9101000021,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798288503000,
+       "speaker": "Unknown",
+       "text": "He still hasn't come home. I'm scared.",
+       "created_at": 1798288560000
+      },
+      {
+       "id": 9101000022,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798288510000,
+       "speaker": "Dev",
+       "text": "Grandma, I've told you ten times, Grandpa isn't coming.",
+       "created_at": 1798288560000
+      },
+      {
+       "id": 9101000023,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798288514000,
+       "speaker": "Dev",
+       "text": "Don't you remember?",
+       "created_at": 1798288560000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": 910100003,
+   "start_time": 1798290600000,
+   "end_time": 1798290623000,
+   "state": "COMPLETED",
+   "short_summary": "Synthetic story conversation",
+   "transcriptions": [
+    {
+     "id": 1,
+     "realtime": false,
+     "utterances": [
+      {
+       "id": 9101000030,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798290600000,
+       "speaker": "Unknown",
+       "text": "Where is your grandpa?",
+       "created_at": 1798290660000
+      },
+      {
+       "id": 9101000031,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798290603000,
+       "speaker": "Unknown",
+       "text": "He still hasn't come home. I'm scared.",
+       "created_at": 1798290660000
+      },
+      {
+       "id": 9101000032,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798290610000,
+       "speaker": "Dev",
+       "text": "You're worried about Grandpa, aren't you, Grandma?",
+       "created_at": 1798290660000
+      },
+      {
+       "id": 9101000033,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798290614000,
+       "speaker": "Dev",
+       "text": "Come, let's sit by his photo",
+       "created_at": 1798290660000
+      },
+      {
+       "id": 9101000034,
+       "realtime": false,
+       "start": null,
+       "end": 0.3,
+       "spoken_at": 1798290617000,
+       "speaker": "Dev",
+       "text": "and have some tea.",
+       "created_at": 1798290660000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
