@@ -129,4 +129,4 @@ docs/                   proof of Amplify skill install, screenshots, article, vi
 ```
 
 ## Licence
-MIT (code). Scenario text © the authors, CC BY-NC-SA 4.0.
+[MIT](LICENSE), an OSI-approved open source licence, for everything in this repository: code, scenario text, prompts and docs.
