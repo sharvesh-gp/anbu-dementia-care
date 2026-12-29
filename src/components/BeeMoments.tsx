@@ -73,9 +73,9 @@ export function BeeMoments({ limit = 3 }: { limit?: number }) {
           const harmful = m.codes.filter(isHarmful);
           return (
             <article key={m.id} className={`card border-2 ${TONE[m.verdict]} space-y-2`}>
-              <p className="flex items-center justify-between text-sm text-muted">
-                <span>{s ? pick(s.title) : m.scenario_slug}</span>
-                <span className="chip bg-night-950/60">{BADGE[m.verdict][lang]}</span>
+              <p className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-sm text-muted">
+                <span className="min-w-0">{s ? pick(s.title) : m.scenario_slug}</span>
+                <span className="chip shrink-0 bg-night-950/60">{BADGE[m.verdict][lang]}</span>
               </p>
               <p><strong>{who} {t("beeSaid")}:</strong> “{m.person_line}”</p>
               <p><strong>{t("beeYouSaid")}:</strong> “{m.caregiver_line}”</p>
