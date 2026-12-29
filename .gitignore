@@ -76,3 +76,6 @@ next-env.d.ts
 
 # old demo video (15 Dec); the current one is on YouTube. Kept locally for the CloudFront site.
 /site/assets/anbu-demo.mp4
+
+# video script under review; commit the final version once approved
+/video/SCRIPT-v2-for-review.md

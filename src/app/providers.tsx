@@ -37,7 +37,8 @@ export function useApp() {
 }
 
 export function Providers({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("ta");
+  // English first: the server-rendered HTML (what crawlers and scorers read) is English; Tamil browsers switch right after load.
+  const [lang, setLangState] = useState<Lang>("en");
   const [langChosen, setLangChosen] = useState(true);
   const [user, setUser] = useState<AppState["user"]>(null);
   const [profile, setProfile] = useState<Profile | null>(null);

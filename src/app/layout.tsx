@@ -19,7 +19,7 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ta" className={`${tamil.variable} ${inter.variable} ${bricolage.variable}`}>
+    <html lang="en" className={`${tamil.variable} ${inter.variable} ${bricolage.variable}`}>
       <body className="min-h-dvh font-sans antialiased">
         <Suspense fallback={null}>
           <Providers>
