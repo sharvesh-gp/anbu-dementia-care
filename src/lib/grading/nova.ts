@@ -106,17 +106,21 @@ export async function novaClassify(
   let lastError: unknown;
   if (agentCoreEnabled()) {
     // Reply coach agent (Strands on AgentCore Runtime). Same prompt and schema as below.
-    const out = await invokeAgent<unknown>("grade", {
-      situation_en: scenario.situation.en,
-      person_ta: scenario.personLine.ta,
-      person_en: scenario.personLine.en,
-      targets: scenario.targets,
-      notes: scenario.graderNotes,
-      reply,
-    }, { timeoutMs: opts.timeoutMs ?? 15_000 });
-    const parsed = NovaOutput.safeParse(out.result);
-    if (!parsed.success) throw new NovaGradeError("invalid agent output");
-    return { ...parsed.data, codes: [...new Set(parsed.data.codes)], modelId: `agentcore:${out.modelId}` };
+    // If the runtime is unreachable, errors or returns an invalid answer, fall through to the direct call below.
+    try {
+      const out = await invokeAgent<unknown>("grade", {
+        situation_en: scenario.situation.en,
+        person_ta: scenario.personLine.ta,
+        person_en: scenario.personLine.en,
+        targets: scenario.targets,
+        notes: scenario.graderNotes,
+        reply,
+      }, { timeoutMs: opts.timeoutMs ?? 15_000 });
+      const parsed = NovaOutput.safeParse(out.result);
+      if (parsed.success) return { ...parsed.data, codes: [...new Set(parsed.data.codes)], modelId: `agentcore:${out.modelId}` };
+    } catch {
+      /* use the direct call */
+    }
   }
   for (let attempt = 0; attempt < 2; attempt++) {
     try {

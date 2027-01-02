@@ -6,7 +6,15 @@ import { SCENARIOS } from "@/content/scenarios";
 
 vi.mock("server-only", () => ({}));
 
+// No test may reach real Bedrock: the direct Nova call (the fallback) goes through this stub.
+const bedrockSend = vi.hoisted(() => vi.fn());
+vi.mock("@aws-sdk/client-bedrock-runtime", async (importOriginal) => {
+  const real = await importOriginal<typeof import("@aws-sdk/client-bedrock-runtime")>();
+  return { ...real, BedrockRuntimeClient: class { send = bedrockSend; } };
+});
+
 afterEach(() => {
+  bedrockSend.mockReset();
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
 });
@@ -40,21 +48,37 @@ describe("AgentCore client", () => {
     await expect(invokeAgent("ask", {})).rejects.toThrow("ThrottlingException");
   });
 
-  it("grader abstains when the agent fails, and harmful rules still win without any call", async () => {
+  it("grader falls back to the direct Nova call when the agent fails, and abstains if that fails too", async () => {
     vi.stubEnv("ANBU_AGENTCORE_URL", "http://localhost:8080/invocations");
     const s = SCENARIOS[0];
     const f = fakeAgent({}, 500);
+    bedrockSend.mockRejectedValue(new Error("no bedrock in tests"));
     const unsure = await gradeReply(s, "Let's sit together and have some tea, I am here with you.", novaClassify);
     expect(unsure.verdict).toBe("unsure");
+    expect(bedrockSend).toHaveBeenCalled(); // the fallback was tried
+    bedrockSend.mockClear();
     const harmful = await gradeReply(s, "Don't you remember? I told you.", novaClassify);
     expect(harmful.verdict).toBe("try_again");
     expect(harmful.grader).toBe("rules");
-    expect(f).toHaveBeenCalledTimes(1);
+    expect(f).toHaveBeenCalledTimes(1); // harmful rules win without any call
+    expect(bedrockSend).not.toHaveBeenCalled();
+  });
+
+  it("a failing agent does not stop a good reply from being graded by the direct call", async () => {
+    vi.stubEnv("ANBU_AGENTCORE_URL", "http://localhost:8080/invocations");
+    fakeAgent({}, 500);
+    bedrockSend.mockResolvedValue({
+      output: { message: { content: [{ toolUse: { input: { codes: [...SCENARIOS[0].targets], understood: true, confidence: 0.95 } } }] } },
+    });
+    const r = await gradeReply(SCENARIOS[0], "Let's sit together and have some tea, I am here with you.", novaClassify);
+    expect(r.verdict).not.toBe("unsure");
+    expect(String(r.modelId ?? "")).not.toMatch(/^agentcore:/);
   });
 
   it("grader rejects codes outside the rubric even from the agent", async () => {
     vi.stubEnv("ANBU_AGENTCORE_URL", "http://localhost:8080/invocations");
     fakeAgent({ ok: true, modelId: "m", result: { codes: ["MADE_UP"], understood: true, confidence: 1 } });
+    bedrockSend.mockRejectedValue(new Error("no bedrock in tests"));
     const r = await gradeReply(SCENARIOS[0], "Shall we have tea together?", novaClassify);
     expect(r.verdict).toBe("unsure");
   });

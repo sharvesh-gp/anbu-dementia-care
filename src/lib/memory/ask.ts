@@ -125,7 +125,13 @@ export const agentAnswer: Answerer = async (question, notes, lang, now, recipien
 };
 
 export const novaAnswer: Answerer = async (question, notes, lang, now, recipient) => {
-  if (agentCoreEnabled()) return agentAnswer(question, notes, lang, now, recipient);
+  if (agentCoreEnabled()) {
+    try {
+      return await agentAnswer(question, notes, lang, now, recipient);
+    } catch {
+      /* runtime unreachable or invalid answer: use the direct call below */
+    }
+  }
   const modelId = process.env.BEDROCK_MODEL_ID ?? process.env.AI_MODEL_ID ?? "global.amazon.nova-2-lite-v1:0";
   client ??= new BedrockRuntimeClient({
     region: process.env.BEDROCK_REGION ?? process.env.AWS_REGION ?? "ap-south-1",

@@ -78,12 +78,17 @@ export async function findMoments(utterances: Utterance[], roles?: Roles): Promi
   if (list.length < 2) return [];
   if (agentCoreEnabled()) {
     // Moment finder agent on AgentCore Runtime; validMoments still checks what it points at.
-    const out = await invokeAgent("moments", {
-      situations: SCENARIOS.map((s) => ({ slug: s.slug, title_en: s.title.en, person_en: s.personLine.en, person_ta: s.personLine.ta })),
-      utterances: list.map((u) => ({ speaker: u.speaker, text: u.text })),
-    }, { timeoutMs: 30_000 });
-    const parsed = Moments.safeParse(out.result);
-    return parsed.success ? validMoments(parsed.data.moments, list, 0.6, roles) : [];
+    // If the runtime is unreachable or errors, fall through to the direct Nova call below.
+    try {
+      const out = await invokeAgent("moments", {
+        situations: SCENARIOS.map((s) => ({ slug: s.slug, title_en: s.title.en, person_en: s.personLine.en, person_ta: s.personLine.ta })),
+        utterances: list.map((u) => ({ speaker: u.speaker, text: u.text })),
+      }, { timeoutMs: 30_000 });
+      const parsed = Moments.safeParse(out.result);
+      return parsed.success ? validMoments(parsed.data.moments, list, 0.6, roles) : [];
+    } catch {
+      /* use the direct call */
+    }
   }
   client ??= new BedrockRuntimeClient({
     region: process.env.BEDROCK_REGION ?? process.env.AWS_REGION ?? "ap-south-1",

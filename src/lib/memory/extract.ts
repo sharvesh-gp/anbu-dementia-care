@@ -145,9 +145,15 @@ Rules:
 - utterance_index: the utterance the note comes from. At most 8 notes; none if nothing is worth remembering.
 Call the save_notes tool once.`;
   // Note writer agent on AgentCore Runtime when configured; direct Nova call otherwise.
-  const out = agentCoreEnabled()
-    ? Notes.safeParse((await invokeAgent("notes", { recipient, utterances: list.map((u) => ({ speaker: u.speaker, text: u.text })) }, { timeoutMs: 30_000 })).result)
-    : await tool(system, `<transcript>\n${transcript}\n</transcript>`, "save_notes", {
+  let agentOut: ReturnType<typeof Notes.safeParse> | undefined;
+  if (agentCoreEnabled()) {
+    try {
+      agentOut = Notes.safeParse((await invokeAgent("notes", { recipient, utterances: list.map((u) => ({ speaker: u.speaker, text: u.text })) }, { timeoutMs: 30_000 })).result);
+    } catch {
+      agentOut = undefined; // runtime unreachable: use the direct call
+    }
+  }
+  const out = agentOut ?? await tool(system, `<transcript>\n${transcript}\n</transcript>`, "save_notes", {
     type: "object",
     properties: { notes: { type: "array", items: { type: "object", properties: { utterance_index: { type: "integer" }, kind: { type: "string", enum: [...KINDS] }, text_en: { type: "string" }, text_ta: { type: "string" } }, required: ["utterance_index", "kind", "text_en", "text_ta"] } } },
     required: ["notes"],
@@ -160,15 +166,14 @@ Call the save_notes tool once.`;
   // check against the utterance it cites and its neighbours (a plan is often stated across turns)
   const sourceOf = (n: { utterance_index: number }) => list.slice(Math.max(0, n.utterance_index - 2), n.utterance_index + 3).map((u) => u.text).join(" ");
   const verified = kept.filter((n) => verifyNote(n, sourceOf(n)));
-  if (!agentCoreEnabled()) {
-    for (const n of kept.filter((k) => !verified.includes(k)).slice(0, 3)) {
-      const ta = await retranslate(n.text_en);
-      const again = ta ? { ...n, text_ta: ta } : null;
-      if (again && verifyNote(again, sourceOf(n))) verified.push(again);
-    }
+  // Runs on both paths: the agent's Tamil is checked and, if it fails, retranslated with a direct Nova call.
+  for (const n of kept.filter((k) => !verified.includes(k)).slice(0, 3)) {
+    const ta = await retranslate(n.text_en);
+    const again = ta ? { ...n, text_ta: ta } : null;
+    if (again && verifyNote(again, sourceOf(n))) verified.push(again);
   }
   // Still no verified Tamil: keep the note if its English facts check out, with the English wording in both
-  // columns (the AgentCore path has no retranslate step, so this is also what it falls back to).
+  // columns (what the English wording in both columns is for).
   for (const n of kept.filter((k) => !verified.some((v) => v.utterance_index === k.utterance_index && v.kind === k.kind))) {
     if (englishFactsOk(n.text_en, sourceOf(n))) verified.push({ ...n, text_ta: n.text_en.slice(0, 240) });
   }

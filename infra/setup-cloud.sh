@@ -18,6 +18,7 @@ APP=anbu
 REGION=ap-south-1
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 MODEL_ID=${AI_MODEL_ID:-global.amazon.nova-2-lite-v1:0}
+ENVS=${ANBU_ENVS:-"preview production"}       # e.g. ANBU_ENVS=preview to touch preview only
 RUNTIME_ARN=${ANBU_AGENTCORE_RUNTIME_ARN:-}   # optional: without it the app calls Amazon Nova directly
 RUNTIME_ID=${RUNTIME_ARN##*/}
 RUNTIME_ID=${RUNTIME_ID:-not-deployed-yet}
@@ -28,7 +29,7 @@ mkdir -p "$tmp"
 
 render() { sed -e "s/<account>/$ACCOUNT/g" -e "s/<region>/$REGION/g" -e "s/<app>/$APP/g" -e "s/<env>/$2/g" -e "s/<anbu-runtime-id>/$RUNTIME_ID/g" "$here/$1"; }
 
-for ENV in preview production; do
+for ENV in $ENVS; do
   role="$APP-$ENV-amplify"
   render trust.json "$ENV" > "$tmp/trust-$ENV.json"
   render permissions.json "$ENV" > "$tmp/perms-$ENV.json"
@@ -45,7 +46,7 @@ done
 if ! grep -q '"appArn"\|"app_id"\|"arn"' amplify.jsonc 2>/dev/null && ! aws amplifygen3 app get --app "$APP" --region "$REGION" >/dev/null 2>&1; then
   aws amplifygen3 create --name "$APP" --region "$REGION" --role-permissions-mode full
 fi
-for ENV in preview production; do
+for ENV in $ENVS; do
   aws amplifygen3 env edit --env "$ENV" --region "$REGION" --role-arn "arn:aws:iam::$ACCOUNT:role/$APP-$ENV-amplify"
   aws amplifygen3 var set BEDROCK_REGION "$REGION" -e "$ENV" --region "$REGION"
   aws amplifygen3 var set TRANSCRIBE_REGION "$REGION" -e "$ENV" --region "$REGION"

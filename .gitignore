@@ -79,3 +79,7 @@ next-env.d.ts
 
 # video script under review; commit the final version once approved
 /video/SCRIPT-v2-for-review.md
+
+# AgentCore deploy target holds the AWS account id; keep it out of the public repo
+anbuagents/agentcore/aws-targets.json
+anbuagents/agentcore/.cli/
